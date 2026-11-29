@@ -1,0 +1,65 @@
+$kind: http-request
+url: https://jsonplaceholder.typicode.com/posts
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"title\": 123,\r
+
+    \    \"body\": false,\r
+
+    \    \"userId\": \"one\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "const response = pm.response.json();\r
+
+      \r
+
+      pm.test(\"Status code is 201 Created\", function () {\r
+
+      \    pm.response.to.have.status(201);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Title is returned as a number\", function () {\r
+
+      \    pm.expect(response.title).to.be.a(\"number\");\r
+
+      \    pm.expect(response.title).to.eql(123);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Body is returned as a boolean\", function () {\r
+
+      \    pm.expect(response.body).to.be.a(\"boolean\");\r
+
+      \    pm.expect(response.body).to.eql(false);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"User ID is returned as a string\", function () {\r
+
+      \    pm.expect(response.userId).to.be.a(\"string\");\r
+
+      \    pm.expect(response.userId).to.eql(\"one\");\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Generated ID is a number\", function () {\r
+
+      \    pm.expect(response.id).to.be.a(\"number\");\r
+
+      });"
+    language: text/javascript
+order: 12000
