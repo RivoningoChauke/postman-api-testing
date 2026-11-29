@@ -1,0 +1,70 @@
+$kind: http-request
+url: https://jsonplaceholder.typicode.com/posts
+method: POST
+headers:
+  - key: Content-Type
+    value: text/plain
+    disabled: false
+    description: ""
+  - key: ""
+    value: ""
+    disabled: true
+    description: ""
+body:
+  type: json
+  content: "{\r
+
+    \    \"title\": \"Testing Invalid Content Type\",\r
+
+    \    \"body\": \"Testing API with text/plain\",\r
+
+    \    \"userId\": 1\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "const response = pm.response.json();\r
+
+      \r
+
+      pm.test(\"Status code is 201 Created\", function () {\r
+
+      \    pm.response.to.have.status(201);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response body is valid JSON\", function () {\r
+
+      \    pm.expect(response).to.be.an(\"object\");\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response contains only generated ID\", function () {\r
+
+      \    pm.expect(Object.keys(response)).to.have.lengthOf(1);\r
+
+      \    pm.expect(response).to.have.property(\"id\");\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Generated ID is a number\", function () {\r
+
+      \    pm.expect(response.id).to.be.a(\"number\");\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Generated ID is present\", function () {\r
+
+      \    pm.expect(response.id).to.exist;\r
+
+      });"
+    language: text/javascript
+order: 11000
