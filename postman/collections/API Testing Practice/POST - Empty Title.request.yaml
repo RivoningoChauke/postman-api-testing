@@ -1,0 +1,75 @@
+$kind: http-request
+url: https://jsonplaceholder.typicode.com/posts
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"title\": \"\",\r
+
+    \    \"body\": \"Testing POST with an empty title\",\r
+
+    \    \"userId\": 1\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "const response = pm.response.json();\r
+
+      \r
+
+      pm.test(\"Status code is 201 Created\", function () {\r
+
+      \    pm.response.to.have.status(201);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response body is valid JSON\", function () {\r
+
+      \    pm.expect(response).to.be.an(\"object\");\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Title is returned as an empty string\", function () {\r
+
+      \    pm.expect(response.title).to.eql(\"\");\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Body is returned correctly\", function () {\r
+
+      \    pm.expect(response.body).to.eql(\"Testing POST with an empty title\");\r
+
+      });\r
+
+      \r
+
+      pm.test(\"User ID is correct\", function () {\r
+
+      \    pm.expect(response.userId).to.eql(1);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Generated ID is a number\", function () {\r
+
+      \    pm.expect(response.id).to.be.a(\"number\");\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Generated ID is present\", function () {\r
+
+      \    pm.expect(response).to.have.property(\"id\");\r
+
+      });"
+    language: text/javascript
+order: 14000
