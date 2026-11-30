@@ -1,0 +1,81 @@
+$kind: http-request
+url: https://jsonplaceholder.typicode.com/posts/1
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"id\": 1,\r
+
+    \    \"title\": \"Updated API Testing Title\",\r
+
+    \    \"body\": \"Testing successful PUT request\",\r
+
+    \    \"userId\": 1\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "const response = pm.response.json();\r
+
+      \r
+
+      pm.test(\"Status code is 200 OK\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response body is valid JSON\", function () {\r
+
+      \    pm.expect(response).to.be.an(\"object\");\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Post ID is correct\", function () {\r
+
+      \    pm.expect(response.id).to.eql(1);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Title is updated correctly\", function () {\r
+
+      \    pm.expect(response.title).to.eql(\"Updated API Testing Title\");\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Body is updated correctly\", function () {\r
+
+      \    pm.expect(response.body).to.eql(\"Testing successful PUT request\");\r
+
+      });\r
+
+      \r
+
+      pm.test(\"User ID is correct\", function () {\r
+
+      \    pm.expect(response.userId).to.eql(1);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"All expected fields are present\", function () {\r
+
+      \    pm.expect(response).to.have.all.keys(\r
+
+      \        \"id\", \"title\", \"body\", \"userId\"\r
+
+      \    );\r
+
+      });"
+    language: text/javascript
+order: 17000
