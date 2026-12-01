@@ -1,0 +1,63 @@
+$kind: http-request
+url: https://jsonplaceholder.typicode.com/posts/abc
+method: DELETE
+body:
+  type: json
+  content: ""
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code is 200 OK\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response body is valid JSON\", function () {\r
+
+      \    pm.response.to.be.json;\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response is an empty object\", function () {\r
+
+      \    pm.expect(pm.response.json()).to.be.an(\"object\").that.is.empty;\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response has no ID\", function () {\r
+
+      \    pm.expect(pm.response.json()).to.not.have.property(\"id\");\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response has no title\", function () {\r
+
+      \    pm.expect(pm.response.json()).to.not.have.property(\"title\");\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response has no body\", function () {\r
+
+      \    pm.expect(pm.response.json()).to.not.have.property(\"body\");\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response has no user ID\", function () {\r
+
+      \    pm.expect(pm.response.json()).to.not.have.property(\"userId\");\r
+
+      });"
+    language: text/javascript
+order: 26000
