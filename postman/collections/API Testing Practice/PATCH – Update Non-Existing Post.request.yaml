@@ -1,0 +1,73 @@
+$kind: http-request
+url: https://jsonplaceholder.typicode.com/posts/9999
+method: PATCH
+body:
+  type: json
+  content: "{\r
+
+    \    \"title\": \"Updating Non-Existing Post\",\r
+
+    \    \"body\": \"This post does not exist\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code is 200 OK\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response body is valid JSON\", function () {\r
+
+      \    pm.response.to.be.json;\r
+
+      });\r
+
+      \r
+
+      const response = pm.response.json();\r
+
+      \r
+
+      pm.test(\"Updated title is returned\", function () {\r
+
+      \    pm.expect(response.title).to.eql(\"Updating Non-Existing Post\");\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Updated body is returned\", function () {\r
+
+      \    pm.expect(response.body).to.eql(\"This post does not exist\");\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Post ID is not returned\", function () {\r
+
+      \    pm.expect(response).to.not.have.property(\"id\");\r
+
+      });\r
+
+      \r
+
+      pm.test(\"User ID is not returned\", function () {\r
+
+      \    pm.expect(response).to.not.have.property(\"userId\");\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response contains only submitted fields\", function () {\r
+
+      \    pm.expect(Object.keys(response)).to.have.members([\"title\", \"body\"]);\r
+
+      });"
+    language: text/javascript
+order: 23000
