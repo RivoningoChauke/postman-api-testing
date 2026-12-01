@@ -1,0 +1,73 @@
+$kind: http-request
+url: https://jsonplaceholder.typicode.com/posts/1
+method: PATCH
+body:
+  type: json
+  content: "{\r
+
+    \    \"title\": \"PATCH Title and Body Updated\",\r
+
+    \    \"body\": \"Both title and body updated successfully using PATCH\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code is 200 OK\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response body is valid JSON\", function () {\r
+
+      \    pm.response.to.be.json;\r
+
+      });\r
+
+      \r
+
+      const response = pm.response.json();\r
+
+      \r
+
+      pm.test(\"Post ID remains correct\", function () {\r
+
+      \    pm.expect(response.id).to.eql(1);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Title is updated correctly\", function () {\r
+
+      \    pm.expect(response.title).to.eql(\"PATCH Title and Body Updated\");\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Body is updated correctly\", function () {\r
+
+      \    pm.expect(response.body).to.eql(\"Both title and body updated successfully using PATCH\");\r
+
+      });\r
+
+      \r
+
+      pm.test(\"User ID remains unchanged\", function () {\r
+
+      \    pm.expect(response.userId).to.eql(1);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"All expected fields are present\", function () {\r
+
+      \    pm.expect(response).to.have.all.keys(\"userId\", \"id\", \"title\", \"body\");\r
+
+      });"
+    language: text/javascript
+order: 22000
